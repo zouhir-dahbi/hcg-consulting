@@ -67,16 +67,13 @@ const matters = [
           </a>
         </div>
 
-        <div class="card p-8">
-          <h3 class="font-display font-semibold text-xl text-ink mb-6">What I can opine on</h3>
-          <ul class="space-y-4">
-            {opines.map(([t, d]) => (
+        <div id="services" class="scroll-mt-32 sm:scroll-mt-36 card p-8">
+          <h3 class="font-display font-semibold text-xl text-ink mb-6">Our Expert Witness Services Include:</h3>
+          <ul class="space-y-3">
+            {scope.map((item) => (
               <li class="flex items-start gap-3">
-                <svg class="w-6 h-6 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <div>
-                  <div class="font-semibold text-ink">{t}</div>
-                  <div class="text-sm text-slate-600">{d}</div>
-                </div>
+                <svg class="w-6 h-6 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span class="text-slate-700">{item}</span>
               </li>
             ))}
           </ul>
@@ -88,21 +85,22 @@ const matters = [
   <!-- Independence -->
   <Independence dark={true} />
 
-  <!-- Scope of work -->
-  <section id="services" class="scroll-mt-32 sm:scroll-mt-36 bg-slate-50 py-10 lg:py-12">
+  <!-- What I can opine on -->
+  <section class="bg-slate-50 py-10 lg:py-12">
     <div class="container mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="eyebrow">Scope of services</span>
-        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink">Our Expert Witness Services Include:</h2>
+        <span class="eyebrow">Areas of opinion</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink">What I can opine on</h2>
       </div>
-      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        {scope.map((item, i) => (
-          <li class="card process-card p-6">
-            <div class="step-number">{i + 1}</div>
-            <p class="text-slate-700">{item}</p>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        {opines.map(([t, d]) => (
+          <li class="card p-6">
+            <svg class="w-8 h-8 text-accent mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <h3 class="font-semibold text-ink mb-2">{t}</h3>
+            <p class="text-sm text-slate-600">{d}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
 
