@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, social } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -17,6 +17,7 @@ const ogImage = image ? await getImage({ src: image, width: 1200, height: 630, f
 const ogImageUrl = new URL(ogImage?.src ?? `${base}/og-image.png`, Astro.site ?? Astro.url.origin).href;
 const ogImageAlt = image ? description : `${site.name} — Construction Expert Witness`;
 const logoUrl = new URL(`${base}/brand/hcg-header-logo.png`, Astro.site ?? Astro.url.origin).href;
+const sameAs = social.map((s) => s.url).filter(Boolean);
 
 const serviceLd = {
   '@context': 'https://schema.org',
@@ -27,6 +28,7 @@ const serviceLd = {
   url: Astro.site?.href,
   image: ogImageUrl,
   logo: logoUrl,
+  ...(sameAs.length > 0 && { sameAs }),
   telephone: site.phoneHref.replace('tel:', ''),
   email: site.email,
   areaServed: [

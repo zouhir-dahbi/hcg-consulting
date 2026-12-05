@@ -36,9 +36,10 @@ hcg-consulting/
 │   │                                  #   Credentials, ProcessSteps, Independence
 │   ├── data/
 │   │   ├── site.ts                    # single source of truth: name, legal name, person, contact
-│   │   ├── nav.ts                     # header navigation groups (dropdowns)
+│   │   ├── nav.ts                     # header navigation: 3 dropdown groups, optional section headings
 │   │   ├── credentials.ts             # document-verified credentials + the stat strip
-│   │   ├── practiceAreas.ts           # service cards (defect / cost & delay / mediation)
+│   │   ├── practiceAreas.ts           # service cards: practiceAreas (defect / cost & delay / mediation)
+│   │   │                              #   + constructionServices (engineering design / general contractor)
 │   │   ├── geoAreas.ts                # jurisdiction pages (VA / DC / MD)
 │   │   ├── faqs.ts                    # per-page FAQ content
 │   │   ├── siteImages.ts              # slot -> image map (remap photos here)
@@ -51,6 +52,7 @@ hcg-consulting/
 │   │   ├── index.astro                # home
 │   │   ├── expert-witness.astro       # core service
 │   │   ├── construction-defect.astro / cost-and-delay-claims.astro / mediation.astro
+│   │   ├── engineering-design.astro / general-contractor.astro   # carried over from the old site
 │   │   ├── expert-witness/[jurisdiction].astro   # ONE template -> VA / DC / MD from geoAreas.ts
 │   │   ├── about.astro / contact.astro / privacy.astro / terms.astro / 404.astro
 │   │   ├── blog/index.astro           # Insights index
@@ -163,7 +165,9 @@ The site intentionally ships without certain content until real, verified inform
       the visible typos in their source document (e.g. the email `mehassan54@gamil.com`).
 - [x] **Company logo** — customer-supplied roof logo integrated in the header, footer,
       structured data, favicons, app icons, and link-preview image.
-- [ ] **Photos** — verify each stock image fits its slot; remap in `src/data/siteImages.ts` and
+- [ ] **Photos** — the Engineering Design and General Contractor pages reuse the five photos from the
+      old site (`src/images/legacy-*`; 586 px wide ones are small, so replace them with larger
+      images if they look soft). Verify each stock image fits its slot; remap in `src/data/siteImages.ts` and
       tighten the alt text in `src/data/blogImages.ts`.
 - [ ] **Credentials** — only document-verified claims are used (PE VA/TX, Class A contractor VA/DC,
       admitted in VA + D.C. courts, VA Supreme Court–approved mediator). Do **not** add "Licensed,"
@@ -173,6 +177,10 @@ The site intentionally ships without certain content until real, verified inform
       Gainesville, VA 20155. Contact/footer map links and structured data use the shared
       address in `src/data/site.ts`; confirm any later address changes with the customer.
 - [ ] **Analytics / Google Business Profile** — add once accounts exist.
+- [ ] **Social profiles** — Facebook, Instagram, and Yelp icons appear in the footer and on the
+      contact page as non-clickable "coming soon" placeholders. Paste each profile URL into
+      `social` in `src/data/site.ts`; the icon then becomes a live link and the URL is added to the
+      structured data (`sameAs`). Remove an entry to hide that network.
 
 ## Notes
 

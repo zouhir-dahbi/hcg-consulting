@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { site } from '../data/site';
 import { contactFaqs } from '../data/faqs';
 
@@ -24,8 +25,8 @@ const matters = ['Construction defect', 'Cost & delay claim', 'Expert witness / 
     sub="Tell us about your case and related issues. We will review the complaint and the answer to the complaint and advise you accordingly."
   />
 
-  <section class="bg-white py-16">
-    <div class="container mx-auto px-4 grid lg:grid-cols-5 gap-10">
+  <section class="bg-white py-10 lg:py-12">
+    <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-5 gap-10">
       <!-- Contact details -->
       <div class="lg:col-span-2">
         <h2 class="font-display font-bold text-2xl text-ink mb-6">Get in touch</h2>
@@ -81,6 +82,7 @@ const matters = ['Construction defect', 'Cost & delay claim', 'Expert witness / 
           <p class="text-sm text-slate-600 mb-2">Construction dispute services across five jurisdictions</p>
           <p class="text-sm text-slate-500">{site.serviceRegion}. Site visits available by appointment.</p>
         </div>
+        <SocialLinks class="mt-8" />
       </div>
 
       <!-- Form -->

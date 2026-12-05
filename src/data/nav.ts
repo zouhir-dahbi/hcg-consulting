@@ -1,21 +1,25 @@
 import { geoAreas } from './geoAreas';
 
-export type NavLink = { label: string; href: string; description?: string; newTab?: boolean };
+// `section` starts a labelled sub-group inside a dropdown; it applies to that link
+// and every following link until the next `section`.
+export type NavLink = { label: string; href: string; description?: string; newTab?: boolean; section?: string };
 export type NavGroup = { label: string; children: NavLink[] };
 
 export const navGroups: NavGroup[] = [
   {
     label: 'Construction Expert Witness',
     children: [
-      { label: 'Overview', href: '/expert-witness', description: 'Expert opinions, reports, and testimony' },
-      ...geoAreas.map((g) => ({ label: g.name, href: `/expert-witness/${g.slug}` })),
+      { label: 'Overview', href: '/expert-witness#services', description: 'Our expert witness services' },
+      { label: 'Construction Defect', href: '/construction-defect', description: 'Defect, code, and performance analysis' },
+      { label: 'Cost & Delay Claims', href: '/cost-and-delay-claims', description: 'Cost estimates and schedule analysis' },
+      ...geoAreas.map((g, i) => ({ label: g.name, href: `/expert-witness/${g.slug}`, ...(i === 0 && { section: 'By jurisdiction' }) })),
     ],
   },
   {
-    label: 'Services',
+    label: 'Construction Services',
     children: [
-      { label: 'Construction Defect', href: '/construction-defect', description: 'Defect, code, and performance analysis' },
-      { label: 'Cost & Delay Claims', href: '/cost-and-delay-claims', description: 'Cost estimates and schedule analysis' },
+      { label: 'General Contractor', href: '/general-contractor', description: 'Class “A” construction management' },
+      { label: 'Engineering Design', href: '/engineering-design', description: 'Architectural, structural, and civil design' },
       { label: 'Mediation', href: '/mediation', description: 'Certified construction mediator' },
     ],
   },

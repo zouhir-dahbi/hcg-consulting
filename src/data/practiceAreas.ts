@@ -41,3 +41,28 @@ export const practiceAreas: PracticeArea[] = [
       'A certified mediator bringing construction-management depth to the negotiating table for owners, contractors, and counsel.',
   },
 ];
+
+// Hands-on services carried over from the previous website. Listed separately
+// from the expert-witness practice areas above; used on the home page and footer.
+export const constructionServices: PracticeArea[] = [
+  {
+    slug: 'engineering-design',
+    navLabel: 'Engineering Design',
+    title: 'Engineering Design',
+    metaTitle: 'Engineering Design for Commercial & Residential Projects',
+    description:
+      'Architectural, structural, and civil engineering design, land planning, soil analysis, and permitting for commercial and residential projects in Maryland and Virginia.',
+    blurb:
+      'Architectural, structural, and civil design, land planning, soil analysis, and permitting for commercial and residential projects.',
+  },
+  {
+    slug: 'general-contractor',
+    navLabel: 'General Contractor',
+    title: 'General Contractor',
+    metaTitle: 'Class "A" General Contractor — Professional Construction Management',
+    description:
+      'Class "A" general contractor providing construction management: project pro forma, cost analysis and estimates, scheduling, inspection, and field supervision.',
+    blurb:
+      'Class “A” general contractor providing complete construction management, from cost estimates and scheduling to field supervision.',
+  },
+];

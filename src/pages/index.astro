@@ -7,7 +7,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Independence from '../components/Independence.astro';
 import { site } from '../data/site';
-import { practiceAreas } from '../data/practiceAreas';
+import { practiceAreas, constructionServices } from '../data/practiceAreas';
 import { geoAreas } from '../data/geoAreas';
 import { homeFaqs } from '../data/faqs';
 import { qualifications } from '../data/credentials';
@@ -15,6 +15,11 @@ import { siteImages } from '../data/siteImages';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const withBase = (h: string) => (h.startsWith('http') ? h : `${base}${h}`);
+
+const serviceImages: Record<string, ImageMetadata> = {
+  'engineering-design': siteImages.engineeringDesign.main,
+  'general-contractor': siteImages.generalContractor.main,
+};
 
 const areaIcons: Record<string, string> = {
   'construction-defect':
@@ -33,8 +38,8 @@ const areaIcons: Record<string, string> = {
 >
   <!-- Hero -->
   <section class="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white">
-    <div class="container mx-auto px-4 py-14 lg:py-20">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div class="container mx-auto px-4 py-8 lg:py-14">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
         <div>
           <span class="eyebrow">{site.tagline}</span>
           <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.1] text-ink mb-6 animate-fade-in">
@@ -79,7 +84,7 @@ const areaIcons: Record<string, string> = {
   <Credentials />
 
   <!-- Core value proposition -->
-  <section class="bg-white py-20">
+  <section class="bg-white py-10 lg:py-12">
     <div class="container mx-auto px-4">
       <div class="grid lg:grid-cols-2 gap-12 items-start">
         <div>
@@ -130,9 +135,9 @@ const areaIcons: Record<string, string> = {
   </section>
 
   <!-- Practice areas -->
-  <section class="bg-slate-50 py-20">
+  <section class="bg-slate-50 py-10 lg:py-12">
     <div class="container mx-auto px-4">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="eyebrow">What I handle</span>
         <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-4">Areas of Expertise</h2>
         <p class="text-slate-600 text-lg">Focused construction expertise for the matters that put projects and portfolios at risk.</p>
@@ -155,13 +160,39 @@ const areaIcons: Record<string, string> = {
     </div>
   </section>
 
+  <!-- Construction services -->
+  <section class="bg-white py-10 lg:py-12">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="eyebrow">Construction services</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-4">Design &amp; Construction Management</h2>
+        <p class="text-slate-600 text-lg">Hands-on engineering design and general contracting for commercial and residential projects.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        {constructionServices.map((s) => (
+          <a href={withBase(`/${s.slug}`)} class="card card-hover overflow-hidden flex flex-col">
+            <Image src={serviceImages[s.slug]} alt="" class="w-full aspect-[16/9] object-cover" width={800} height={450} sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 100vw" loading="lazy" />
+            <div class="p-7 flex flex-col flex-1">
+              <h3 class="font-display font-bold text-xl text-ink mb-2">{s.title}</h3>
+              <p class="text-sm text-slate-600 flex-1">{s.blurb}</p>
+              <span class="mt-5 text-sm font-semibold text-primary inline-flex items-center gap-2">
+                Learn more
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Process -->
   <ProcessSteps dark={true} />
 
   <!-- Jurisdictions -->
-  <section class="bg-white py-20">
+  <section class="bg-white py-10 lg:py-12">
     <div class="container mx-auto px-4">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="eyebrow">Where I practice</span>
         <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-4">Serving Five Jurisdictions</h2>
         <p class="text-slate-600 text-lg">Independent expert opinions and testimony for construction dispute matters in Virginia, Maryland, Washington, D.C., West Virginia, and Delaware.</p>

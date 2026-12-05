@@ -94,11 +94,25 @@
   .nav-link-mobile.active {
     @apply text-primary;
   }
+  /* Dropdown tabs: padded pill with the underline tucked right under the label */
   .nav-trigger {
-    @apply inline-flex items-center gap-1.5 py-2;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md hover:bg-primary/5;
   }
   .nav-trigger::after {
-    @apply bottom-0;
+    @apply left-2.5 right-2.5 bottom-1 w-auto;
+  }
+  .nav-trigger.active,
+  .nav-trigger.active:hover {
+    @apply text-accent-dark;
+  }
+  .nav-trigger[aria-expanded='true'] {
+    @apply bg-primary/5 text-primary;
+  }
+  .nav-trigger[aria-expanded='true'].active {
+    @apply text-accent-dark;
+  }
+  .nav-trigger[aria-expanded='true']::after {
+    @apply scale-x-100;
   }
   .nav-dropdown-link {
     @apply block px-4 py-2.5 text-sm text-slate-700 hover:text-primary hover:bg-slate-50 transition-colors;

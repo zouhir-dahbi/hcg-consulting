@@ -23,6 +23,8 @@ const related = [
   ['Construction Defect', '/construction-defect'],
   ['Construction Mediation', '/mediation'],
   ['Construction Expert Witness', '/expert-witness'],
+  ['General Contractor', '/general-contractor'],
+  ['Engineering Design', '/engineering-design'],
 ];
 ---
 
@@ -36,11 +38,11 @@ const related = [
     sub="Independent cost and schedule analysis for construction overrun and delay disputes — turning contracts, schedules, and invoices into a clear, defensible picture of cost and time."
   />
 
-  <section class="bg-white py-20">
+  <section class="bg-white py-10 lg:py-12">
     <div class="container mx-auto px-4">
-      <div class="grid lg:grid-cols-2 gap-10 items-center mb-12">
-        <div class="order-2 lg:order-1 rounded-xl overflow-hidden shadow-card">
-          <Image src={siteImages.costDelay} alt="Project cost and schedule documents being reviewed" class="w-full h-full object-cover aspect-[4/3]" width={900} height={680} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+      <div class="grid lg:grid-cols-2 gap-10 lg:items-stretch mb-8">
+        <div class="order-2 lg:order-1 relative lg:min-h-[320px] rounded-xl overflow-hidden shadow-card">
+          <Image src={siteImages.costDelay} alt="Project cost and schedule documents being reviewed" class="w-full h-full object-cover aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto" width={900} height={680} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
         </div>
         <div class="order-1 lg:order-2">
           <span class="eyebrow">What we analyze</span>
@@ -79,7 +81,7 @@ const related = [
     </div>
   </section>
 
-  <section class="bg-slate-50 py-16">
+  <section class="bg-slate-50 py-10 lg:py-12">
     <div class="container mx-auto px-4 text-center max-w-3xl mx-auto">
       <h2 class="font-display font-bold text-2xl md:text-3xl text-ink mb-4">Related services</h2>
       <div class="flex flex-wrap justify-center gap-4">

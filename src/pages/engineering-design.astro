@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { siteImages } from '../data/siteImages';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (h: string) => (h.startsWith('http') ? h : `${base}${h}`);
+
+const services = [
+  'Architectural design',
+  'Structural analysis and design of retaining walls, foundations, and structures',
+  'Land planning',
+  'Civil engineering, including site grading plans, stormwater management, street landscaping, and paving plans',
+  'Soil and geotechnical analysis',
+  'Applying for and obtaining all building and site permits',
+  'Coordination with government inspectors and code enforcement',
+];
+
+const areas = ['Washington, D.C.', 'Maryland', 'Virginia'];
+---
+
+<BaseLayout
+  title="Engineering Design for Commercial & Residential Projects | Hassan Consulting Group"
+  description="Architectural, structural, and civil engineering design, land planning, soil analysis, and permitting for commercial and residential projects in the Washington, D.C. area, Maryland, and Virginia."
+>
+  <PageHeader
+    eyebrow="Construction Services"
+    title="Engineering Design"
+    sub="Excellence in construction management — design and analysis of commercial and residential projects, from the first sketch to the final inspection."
+  />
+
+  <!-- Design and analysis services -->
+  <section class="bg-white py-10 lg:py-12">
+    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:items-stretch">
+      <div>
+        <span class="eyebrow">What we design and analyze</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-5">Design and analysis of commercial &amp; residential projects</h2>
+        <p class="text-slate-600 text-lg mb-4">Our engineering and design services include:</p>
+        <ul class="space-y-1">
+          {services.map((s) => (
+            <li class="feature-item">
+              <span class="text-slate-700">{s}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative lg:min-h-[380px] rounded-xl overflow-hidden shadow-card">
+        <Image src={siteImages.engineeringDesign.main} alt="A yellow crane in the foreground with another construction vehicle behind it" class="w-full h-full object-cover aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto" width={900} height={612} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="bg-slate-50 py-10 lg:py-12">
+    <div class="container mx-auto px-4 text-center max-w-3xl">
+      <span class="eyebrow">Service area</span>
+      <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-4">Serving the Washington, D.C. Metropolitan Area</h2>
+      <p class="text-slate-600 text-lg mb-6">
+        Based in the Washington, D.C. metropolitan area, our services extend to Maryland and Virginia. We are committed to providing first-rate consulting within this footprint, helping clients navigate the challenges of commercial and residential construction projects.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        {areas.map((a) => <span class="area-tag text-base">{a}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Construction disputes -->
+  <section class="bg-white py-10 lg:py-12">
+    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:items-stretch">
+      <div>
+        <span class="eyebrow">Construction disputes</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-5">Resolving construction disputes</h2>
+        <p class="text-slate-600 text-lg mb-4">
+          Commercial and residential construction projects often involve multiple stakeholders, complex contracts, and significant investment. When a dispute arises, it can delay or derail a project.
+        </p>
+        <p class="text-slate-600 mb-6">
+          At Hassan Consulting Group LLC, we draw on a deep understanding of the industry to mediate disputes and find resolution.
+        </p>
+        <a href={withBase('/mediation')} class="text-primary font-semibold hover:text-primary-dark inline-flex items-center gap-2">
+          Explore construction mediation
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </a>
+      </div>
+      <div class="relative lg:min-h-[320px] rounded-xl overflow-hidden shadow-card">
+        <Image src={siteImages.engineeringDesign.disputes} alt="A large room with wooden floors and a staircase" class="w-full h-full object-cover aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto" width={900} height={600} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Construction defects -->
+  <section class="bg-slate-50 py-10 lg:py-12">
+    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:items-stretch">
+      <div class="order-2 lg:order-1 relative lg:min-h-[320px] rounded-xl overflow-hidden shadow-card">
+        <Image src={siteImages.engineeringDesign.defects} alt="Two people inspecting a building under construction" class="w-full h-full object-cover aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto" width={900} height={612} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+      </div>
+      <div class="order-1 lg:order-2">
+        <span class="eyebrow">Construction defects</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-5">Identifying construction defects</h2>
+        <p class="text-slate-600 text-lg mb-4">
+          Whether commercial or residential, a construction project can be undermined by structural defects.
+        </p>
+        <p class="text-slate-600 mb-6">
+          Our team has the expertise to identify these defects, so clients can address issues before they escalate into costly problems.
+        </p>
+        <a href={withBase('/construction-defect')} class="text-primary font-semibold hover:text-primary-dark inline-flex items-center gap-2">
+          Construction defect expert services
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Take the first step toward resolving construction disputes or identifying potential defects."
+    sub="Schedule your consultation with Hassan Consulting Group LLC today."
+    label="Book An Appointment"
+  />
+</BaseLayout>

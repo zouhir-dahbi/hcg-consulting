@@ -29,4 +29,12 @@ export const site = {
   serviceRegion: 'Virginia · Maryland · Washington, D.C. · West Virginia · Delaware',
 };
 
-export const social: Record<string, string> = {};
+// Social profiles, shown in the footer and on the contact page. Leave `url` empty to show a
+// non-clickable "coming soon" placeholder; paste the profile URL to make the icon a live link
+// (live URLs are also added to the structured data as `sameAs`).
+export type SocialNetwork = 'Facebook' | 'Instagram' | 'Yelp';
+export const social: { name: SocialNetwork; url: string }[] = [
+  { name: 'Facebook', url: '' },
+  { name: 'Instagram', url: '' },
+  { name: 'Yelp', url: '' },
+];

@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { siteImages } from '../data/siteImages';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (h: string) => (h.startsWith('http') ? h : `${base}${h}`);
+
+const services = [
+  'Project pro forma, cost analysis, and estimates',
+  'Project scheduling',
+  'Construction inspection',
+  'Field supervision',
+  'Complete construction management of the entire project',
+];
+
+const concerns = [
+  {
+    title: 'Construction Dispute Resolution',
+    body: 'Disputes can arise at any stage of a construction project. When they do, it is crucial to have a reliable partner who can provide expert advice and effective solutions. Our construction consultant team has a proven track record of resolving disputes to the satisfaction of all parties involved.',
+    href: '/mediation',
+    link: 'Explore construction mediation',
+  },
+  {
+    title: 'Construction Defect Identification',
+    body: 'Defects in construction can lead to significant safety issues and financial losses. Our expert team can identify potential problems before they become major ones, helping you avoid costly repairs and legal issues down the line.',
+    href: '/construction-defect',
+    link: 'Construction defect expert services',
+  },
+];
+---
+
+<BaseLayout
+  title="Class “A” General Contractor — Professional Construction Management | Hassan Consulting Group"
+  description="Class “A” general contractor providing professional construction management for commercial and residential projects: project pro forma, cost analysis and estimates, scheduling, inspection, and field supervision."
+>
+  <PageHeader
+    eyebrow="Construction Services"
+    title="General Contractor"
+    sub="Professional construction management from a Class “A” general contractor — from the first estimate to project closeout."
+  />
+
+  <!-- Construction management services -->
+  <section class="bg-white py-10 lg:py-12">
+    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:items-stretch">
+      <div>
+        <span class="eyebrow">Class “A” General Contractor</span>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-5">Professional Construction Management</h2>
+        <p class="text-slate-600 text-lg mb-4">
+          As a Class “A” general contractor, we provide our customers with construction management including:
+        </p>
+        <ul class="space-y-1">
+          {services.map((s) => (
+            <li class="feature-item">
+              <span class="text-slate-700">{s}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative lg:min-h-[360px] rounded-xl overflow-hidden shadow-card">
+        <Image src={siteImages.generalContractor.main} alt="A carpenter holding a hammer in front of a wooden structure" class="w-full h-full object-cover aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto" width={900} height={612} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Disputes and defects -->
+  <section class="bg-slate-50 py-10 lg:py-12">
+    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:items-stretch">
+      <div class="relative lg:min-h-[320px] rounded-xl overflow-hidden shadow-card">
+        <Image src={siteImages.generalContractor.house} alt="A large house with a fenced yard" class="w-full h-full object-cover aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto" width={900} height={506} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+      </div>
+      <div class="space-y-6">
+        {concerns.map((c) => (
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ink mb-3">{c.title}</h3>
+            <p class="text-slate-600 mb-4">{c.body}</p>
+            <a href={withBase(c.href)} class="text-sm font-semibold text-primary hover:text-primary-dark inline-flex items-center gap-2">
+              {c.link}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Don’t leave construction disputes and defects to chance."
+    sub="Schedule a consultation with Hassan Consulting Group LLC today, and let our experience and expertise guide you through your construction project."
+    label="Set Up A Consultation"
+  />
+</BaseLayout>

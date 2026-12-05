@@ -13,14 +13,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const withBase = (h: string) => (h.startsWith('http') ? h : `${base}${h}`);
 
 const scope = [
-  ['Review of the pleadings', 'Review of the court complaint and the answer to the complaint to frame the issues in dispute.'],
-  ['Collection and analysis of the record', 'Review of engineering documents, project photos, court complaints, expert reports, and testimony, along with contracts, permits, inspections, and correspondence.'],
-  ['Site investigation', 'A field visit to the project site to evaluate existing conditions and confirm what was actually built.'],
-  ['Building-code analysis', 'Analysis and evaluation of the applicable building codes and project standards.'],
-  ['Cost estimates', 'Preparation of cost estimates and cost analysis for completed work and for work needed to correct deficiencies.'],
-  ['Expert Evaluation Report', 'Preparation of Expert Evaluation Reports for clients and the court system, presenting clear, court-ready findings and opinions.'],
-  ['Depositions and hearings', 'Attendance at all required depositions and court hearings.'],
-  ['Trial preparation', 'Coordination with the client and counsel in preparation for final hearings and trial.'],
+  'Reviewing the court complaint by plaintiffs and the answer to the complaint by defendants.',
+  'Collection and analysis of case information; Contractual Agreements, Architecture and Engineering plans, Government permits and inspections, project photos and videos, and email correspondence.',
+  'Field visit to the project site to evaluate existing conditions.',
+  'Analysis and evaluation of applicable building codes.',
+  'Prepare cost estimates as needed for the project.',
+  'Prepare Expert Evaluation Report to the court.',
+  'Attending all required depositions and court hearings.',
+  'Coordinate with customers and attorneys to prepare for final court hearings.',
 ];
 
 const opines = [
@@ -49,9 +49,9 @@ const matters = [
   />
 
   <!-- Lead + CV -->
-  <section class="bg-white py-20">
+  <section class="bg-white py-10 lg:py-12">
     <div class="container mx-auto px-4">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
         <div>
           <span class="eyebrow">20 years testifying</span>
           <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-5">Opinions grounded in the field, presented for the court</h2>
@@ -89,22 +89,20 @@ const matters = [
   <Independence dark={true} />
 
   <!-- Scope of work -->
-  <section class="bg-slate-50 py-20">
+  <section id="services" class="scroll-mt-32 sm:scroll-mt-36 bg-slate-50 py-10 lg:py-12">
     <div class="container mx-auto px-4">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="eyebrow">Scope of services</span>
-        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-4">What Construction Expert Witness Services Include</h2>
-        <p class="text-slate-600 text-lg">A complete path from case intake to testimony.</p>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink">Our Expert Witness Services Include:</h2>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        {scope.map(([t, d], i) => (
-          <div class="card process-card p-6">
+      <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        {scope.map((item, i) => (
+          <li class="card process-card p-6">
             <div class="step-number">{i + 1}</div>
-            <h3 class="font-semibold text-ink mb-2">{t}</h3>
-            <p class="text-sm text-slate-600">{d}</p>
-          </div>
+            <p class="text-slate-700">{item}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
@@ -112,9 +110,9 @@ const matters = [
   <ProcessSteps dark={true} />
 
   <!-- Representative matters -->
-  <section class="bg-white py-20">
+  <section class="bg-white py-10 lg:py-12">
     <div class="container mx-auto px-4 max-w-4xl">
-      <div class="text-center max-w-2xl mx-auto mb-10">
+      <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="eyebrow">Track record</span>
         <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-4">Representative Matters</h2>
         <p class="text-slate-600">A selection of expert evaluation and testimony engagements by jurisdiction.</p>
@@ -131,7 +129,7 @@ const matters = [
   </section>
 
   <!-- Jurisdictions cross-link -->
-  <section class="bg-slate-50 py-16">
+  <section class="bg-slate-50 py-10 lg:py-12">
     <div class="container mx-auto px-4 text-center max-w-2xl mx-auto">
       <h2 class="font-display font-bold text-2xl md:text-3xl text-ink mb-4">Available in your jurisdiction</h2>
       <p class="text-slate-600 mb-8">Available for construction dispute matters in Virginia, Maryland, Washington, D.C., West Virginia, and Delaware.</p>

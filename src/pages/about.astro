@@ -40,10 +40,10 @@ const memberships = ['American Society of Civil Engineers (ASCE)', 'Lean Constru
   />
 
   <!-- Bio -->
-  <section class="bg-white py-20">
-    <div class="container mx-auto px-4 grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-12 items-center">
-      <div class="w-full max-w-sm sm:max-w-md mx-auto lg:mx-0 lg:justify-self-center rounded-xl overflow-hidden shadow-card">
-        <Image src={siteImages.about} alt="Dr. Hassan at his desk reviewing project documents" class="w-full h-full object-cover aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]" width={864} height={1080} sizes="(min-width: 640px) 448px, 384px" loading="lazy" />
+  <section class="bg-white py-10 lg:py-12">
+    <div class="container mx-auto px-4 lg:flow-root">
+      <div class="w-full max-w-sm sm:max-w-md mx-auto mb-12 lg:float-left lg:w-[360px] lg:max-w-none lg:mx-0 lg:mr-12 lg:mb-6 rounded-xl overflow-hidden shadow-card">
+        <Image src={siteImages.about} alt="Portrait of Dr. Mohamed E. Hassan, PhD, P.E." class="w-full h-full object-cover aspect-square" width={768} height={768} sizes="(min-width: 640px) 448px, 384px" loading="lazy" />
       </div>
       <div>
         <span class="eyebrow">Since July 2012</span>
@@ -58,9 +58,9 @@ const memberships = ['American Society of Civil Engineers (ASCE)', 'Lean Constru
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" /></svg>
           View Curriculum Vitae
         </a>
-        <div class="mt-10">
+        <div class="mt-10 lg:clear-both">
           <div class="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-4">At a glance</div>
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               ['45 years', 'Construction management experience'],
               ['Ph.D.', 'Construction management, 2012'],
@@ -79,7 +79,7 @@ const memberships = ['American Society of Civil Engineers (ASCE)', 'Lean Constru
   </section>
 
   <!-- Education + Licensure -->
-  <section class="bg-slate-50 py-20">
+  <section class="bg-slate-50 py-10 lg:py-12">
     <div class="container mx-auto px-4">
       <div class="grid lg:grid-cols-2 gap-10">
         <div>
@@ -120,9 +120,9 @@ const memberships = ['American Society of Civil Engineers (ASCE)', 'Lean Constru
   </section>
 
   <!-- Teaching legacy -->
-  <section class="bg-white py-20">
+  <section class="bg-white py-10 lg:py-12">
     <div class="container mx-auto px-4">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="eyebrow">Teaching legacy</span>
         <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-4">A Decade in the Classroom</h2>
         <p class="text-slate-600 text-lg">A sustained teaching record that sharpened the analytical rigor now brought to every case.</p>
@@ -140,8 +140,8 @@ const memberships = ['American Society of Civil Engineers (ASCE)', 'Lean Constru
   </section>
 
   <!-- Specialties + secondary image -->
-  <section class="bg-slate-50 py-20">
-    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+  <section class="bg-slate-50 py-10 lg:py-12">
+    <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-10 lg:items-stretch">
       <div>
         <span class="eyebrow">Areas of technical strength</span>
         <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mb-6">Specialty Focus</h2>
@@ -154,8 +154,8 @@ const memberships = ['American Society of Civil Engineers (ASCE)', 'Lean Constru
           From pre-design through closeout, these are the areas where project disputes most often begin — and where the record most often decides them.
         </p>
       </div>
-      <div class="rounded-xl overflow-hidden shadow-card">
-        <Image src={siteImages.aboutSecondary} alt="Structural and engineering drawings under review" class="w-full h-full object-cover aspect-[4/3]" width={900} height={680} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+      <div class="relative lg:min-h-[340px] rounded-xl overflow-hidden shadow-card">
+        <Image src={siteImages.aboutSecondary} alt="Structural and engineering drawings under review" class="w-full h-full object-cover aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto" width={900} height={680} sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
       </div>
     </div>
   </section>
