@@ -10,10 +10,14 @@ export const site = {
   },
   phoneDisplay: '(703) 898-0204',
   phoneHref: 'tel:+17038980204',
-  // TODO: point at the new Cloudflare domain once purchased. info@ will be
-  // routed to Dr. Hassan's real inbox via Cloudflare Email Routing.
-  email: 'info@hcgconsulting.com',
-  emailHref: 'mailto:info@hcgconsulting.com',
+  // Same address the legacy site (hcgconstructiondisputes.com) published. The contact form
+  // delivers to it as well (see `formEndpoint`).
+  email: 'mehassan54@gmail.com',
+  emailHref: 'mailto:mehassan54@gmail.com',
+  // Contact-form relay (FormSubmit). The address in the URL receives every inquiry; the first
+  // submission e-mails that address a one-time activation link. Override at build time with
+  // PUBLIC_FORM_ENDPOINT (for example a Cloudflare Worker).
+  formEndpoint: 'https://formsubmit.co/ajax/mehassan54@gmail.com',
   address: {
     line1: '4207 Stepney Drive',
     line2: 'Gainesville, VA 20155',

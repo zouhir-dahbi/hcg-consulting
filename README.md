@@ -6,7 +6,7 @@ construction-management analysis for defect, cost, and delay disputes, serving a
 contractors, owners, and insurers in **Virginia, Maryland, Washington, D.C., West Virginia, and Delaware**.
 
 Built with **Astro** + **Tailwind CSS**, with light interactivity from **Alpine.js** (CDN) and
-**Cloudflare Turnstile** for the contact form. Ships as a static site to GitHub Pages.
+**FormSubmit** for the contact form. Ships as a static site to GitHub Pages.
 
 ## Tech stack
 
@@ -62,7 +62,6 @@ hcg-consulting/
 ├── public/
 │   ├── brand/                         # customer logo: header SVG (dark/white) + PNG master
 │   └── cv/                            # customer-supplied 4-page expert CV (PDF)
-├── cloudflare/worker/                 # contact-form endpoint (deploy, then wire up)
 ├── .github/workflows/deploy.yml       # GitHub Pages build + deploy
 └── astro.config.mjs                   # site/base, sitemap, base-aware markdown links
 ```
@@ -120,20 +119,25 @@ npm run preview   # preview the built site at http://localhost:4321/hcg-consulti
 | --- | --- |
 | `SITE_URL` | Canonical origin for sitemap + canonical/OG URLs. |
 | `BASE_PATH` | `/hcg-consulting` for the project page; `/` once a custom domain is live. |
-| `PUBLIC_FORM_ENDPOINT` | The Cloudflare Worker URL the contact form submits to. |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile public site key. |
+| `PUBLIC_FORM_ENDPOINT` | Optional. Overrides the default form relay (`site.formEndpoint`). |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Optional. Cloudflare Turnstile public site key (needs a backend that verifies it). |
 
-## Contact form (Cloudflare Turnstile + Worker)
+## Contact form
 
-The contact form is protected by **Cloudflare Turnstile** (free, privacy-friendly) and posts to a
-small **Cloudflare Worker** that validates the token and emails the inquiry via `cloudflare:email`.
-The Worker lives in `cloudflare/worker/`. Until the Worker and a Turnstile widget are deployed, the
-form **gracefully degrades** to a "call or email us instead" state (phone + email are always shown).
+The consultation form (`src/pages/contact.astro`) posts by AJAX to a free form relay,
+**FormSubmit** (`site.formEndpoint` in `src/data/site.ts`), which e-mails each inquiry to
+`mehassan54@gmail.com` — the same address the legacy website used. Inquiries pass through
+that third-party service; the privacy policy already mentions form-handling providers.
 
-To activate:
-1. Deploy the Worker from `cloudflare/worker/` (Turnstile verify + `EmailMessage` to `info@<domain>`).
-2. Add a Turnstile widget in the Cloudflare dashboard and copy the site key.
-3. Set `PUBLIC_FORM_ENDPOINT` (Worker URL) and `PUBLIC_TURNSTILE_SITE_KEY` in `deploy.yml` (and `.env` locally).
+- **One-time activation:** the first submission e-mails an activation link to the destination
+  address. Until the owner clicks it, the relay refuses submissions and the form shows the
+  "call or email us instead" message.
+- **Spam:** a hidden honeypot field (`_honey`); bots get a silent fake success.
+- **Fallback:** if sending fails, the visitor is shown the phone number and e-mail address.
+- **Changing the recipient:** edit `formEndpoint` (the address is part of the URL) and
+  re-activate. Or set `PUBLIC_FORM_ENDPOINT` (and optionally `PUBLIC_TURNSTILE_SITE_KEY` for a
+  Cloudflare Turnstile widget) in `deploy.yml` to use another backend, such as a Cloudflare Worker.
+  Any endpoint must accept a multipart POST and may answer `{ "success": true }` (or an empty 2xx).
 
 ## Deployment (GitHub Pages)
 
@@ -154,11 +158,12 @@ build-time base, so blog cross-links resolve on the project page. It runs on
 The site intentionally ships without certain content until real, verified information exists.
 **Do not replace these with fabricated info:**
 
-- [ ] **Domain + email** — a placeholder domain is used throughout. Confirm the real domain, point
-      DNS at Cloudflare, add an `info@` Email Routing address, and 301-redirect the old WordPress
-      site (`hcgconstructiondisputes.com`).
-- [ ] **Contact form** — deploy the Worker + Turnstile and set `PUBLIC_FORM_ENDPOINT` /
-      `PUBLIC_TURNSTILE_SITE_KEY` (see above).
+- [ ] **Domain** — a custom domain is not live yet. Point `hcgconstructiondisputes.com` at GitHub
+      Pages (see Deployment) and set `SITE_URL` / `BASE_PATH=/`.
+- [x] **Email** — `mehassan54@gmail.com`, copied from the legacy site, is the public address and
+      the form recipient.
+- [ ] **Contact form** — Dr. Hassan must click the one-time activation link that FormSubmit e-mails
+      after the first submission. Until then inquiries are refused (the page falls back to phone/e-mail).
 - [ ] **CV** — `public/cv/dr-mohamed-hassan-cv.pdf` is the customer-supplied
       "Dr. Mohamed Hassan CV - Expert Witness 2026" (4 pages, Letter). Its content is
       unchanged; only the PDF Title/Author metadata was corrected. Ask the customer to fix

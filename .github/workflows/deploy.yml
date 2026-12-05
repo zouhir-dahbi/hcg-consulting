@@ -35,10 +35,10 @@ jobs:
         # custom domain is bought and pointed at Cloudflare, set
         # SITE_URL to the domain and BASE_PATH to "/" — no code changes.
         #
-        # PUBLIC_FORM_ENDPOINT + PUBLIC_TURNSTILE_SITE_KEY: fill in once
-        # the Cloudflare Worker (cloudflare/worker) and a Turnstile
-        # widget are live. Until then the contact form gracefully degrades
-        # to a "call or email" state.
+        # PUBLIC_FORM_ENDPOINT + PUBLIC_TURNSTILE_SITE_KEY: optional overrides.
+        # Leave empty to use the default form relay in src/data/site.ts
+        # (formEndpoint). Set both when a Cloudflare Worker + Turnstile
+        # widget replace it.
         env:
           SITE_URL: https://zouhir-dahbi.github.io/hcg-consulting
           BASE_PATH: /hcg-consulting
